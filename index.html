@@ -209,7 +209,7 @@
   /* ---------- mobile ---------- */
   @media (max-width:480px){
     .scroller{height:210vh}
-    .stage{--g-center:.435}
+    .stage{--g-center:.385}
     .panel{left:0;right:0;top:0;bottom:0;border-radius:0}
     .nav{height:70px;padding:0 18px}
     .links,.nav-cta{display:none}
@@ -1132,8 +1132,11 @@
   document.querySelectorAll('.cardset').forEach(function(s){ sets[s.dataset.set] = s; });
   document.querySelectorAll('.l2').forEach(function(l){ lines[l.dataset.line] = l; });
   var products = [].slice.call(document.querySelectorAll('.pcard'));
-  var heroEls  = [document.querySelector('.headline'), document.querySelector('.aside'),
-                  document.querySelector('.fan')].concat([].slice.call(document.querySelectorAll('.stat')));
+  /* النص بيخرج الأول، والفان (الموبايلات) بيفضل شايل الكادر لوحده لحد ما
+     كروت المنتجات تدخل، فالفراغ في النص بيبقى فيه حاجة كبيرة على الشاشة. */
+  var heroEls  = [document.querySelector('.headline'), document.querySelector('.aside')]
+                  .concat([].slice.call(document.querySelectorAll('.stat')));
+  var fanEl    = document.querySelector('.fan');
 
   /* الحالة الأخيرة = كارت من كل نوع */
   [['brand','c-left'],['build','c-mid'],['campaign','c-right']].forEach(function(pair){
@@ -1147,16 +1150,15 @@
     campaign: [ 0.500, 0.640],
     final:    [ 0.680, 0.830]
   };
-  /* آخر كي فريم في التايملاين (كروت المنتجات) بيخلص عند 0.58، يعني كان
-     آخر 42% من مسافة السكرول فاضي. بنمدّ التايملاين على المسافة كلها عشان
-     الحركة تاخد وقتها وتخلص بالظبط لحظة ما السكشن يتفكّ. */
-  var P_END = 0.58;
-
-  var SPAN = 0.94;   /* الحركة تخلص عند 94% من المسافة، فآخر 6% وقفة قصيرة قبل ما السكشن يتفكّ */
-  function kf(v){ return v / P_END * SPAN; }   /* كل كي فريم ممدود على المسافة كلها */
-  var HERO_OUT = kf(0.24);          /* الهيرو يختفي */
-  var GT   = [kf(0.18), kf(0.52)];  /* اللوجو ينزل ويكبر */
-  var PD   = [kf(0.28), kf(0.58)];  /* كروت المنتجات */
+  /* الكي فريمات بقت بنسب من مسافة السكرول كلها (0 = أول السكشن، 1 = لحظة
+     ما يتفكّ). الحركة تخلص عند 0.90 و0.10 الباقية وقفة على الشكل النهائي.
+     الفازات متراكبة شوية عشان نص المسافة يبقى فيه حاجة كبيرة على الشاشة
+     مش لوجو صغير في الفراغ. */
+  var HERO_OUT = 0.26;              /* نص الهيرو يخرج قبل ما أي كارت يطلع */
+  var FAN_G = [0.05, 0.35];         /* الفان يكبر ويملأ الكادر بعد خروج النص */
+  var FAN_F = [0.30, 0.46];         /* وبعدين ينسحب بسرعة قبل الكروت */
+  var GT   = [0.04, 0.50];          /* اللوجو ينزل ويكبر في النص */
+  var PD   = [0.34, 0.72];          /* الكروت بعد ما الفان يختفي خالص */
 
   var gBase = parseFloat(getComputedStyle(gmark).fontSize) || 26;
   var gMax = 300, dy = 0;
@@ -1169,7 +1171,8 @@
     var br = badge.getBoundingClientRect();
     var ratio = parseFloat(getComputedStyle(stage).getPropertyValue('--g-center')) || 0.5;
     dy = (sr.height * ratio) - (br.top + br.height / 2 - sr.top);
-    gMax = Math.min(sr.height * 0.30, sr.width * 0.34, 300);
+    var fw = window.innerWidth <= 480 ? 0.44 : 0.34;
+    gMax = Math.min(sr.height * 0.30, sr.width * fw, 300);
   }
 
   function render(){
@@ -1182,6 +1185,14 @@
       heroEls[h].style.transform = 'translateY(' + (-24 * hf).toFixed(1) + 'px)';
     }
 
+    var gf = ease(c01((p - FAN_G[0]) / (FAN_G[1] - FAN_G[0])));
+    var ff = ease(c01((p - FAN_F[0]) / (FAN_F[1] - FAN_F[0])));
+    /* الفان بيكبر ويملأ الكادر بعد ما النص يخرج (فمفيش تراكب نص)، وبعدين
+       ينسحب قبل ما الكروت تدخل — فمفيش لحظة الكادر فيها فاضي. */
+    fanEl.style.transformOrigin = '50% 100%';
+    fanEl.style.opacity   = (1 - ff).toFixed(3);
+    fanEl.style.transform = 'translateY(' + (-70 * gf).toFixed(1) + 'px) scale(' + (1 + 0.45 * gf).toFixed(3) + ')';
+
     var gt = ease(c01((p - GT[0]) / (GT[1] - GT[0])));
     gmark.style.fontSize  = (gBase + (gMax - gBase) * gt).toFixed(1) + 'px';
     gmark.style.transform = 'translateY(' + (dy * gt).toFixed(1) + 'px)';
@@ -1189,7 +1200,10 @@
 
     var pt = c01((p - PD[0]) / (PD[1] - PD[0]));
     for (var j = 0; j < products.length; j++){
-      var t = ease(c01((pt - j * 0.08) / 0.35));
+      /* الكروت اللي تحت تطلع الأول (ترتيبها في الـDOM آخر حاجة) عشان مفيش
+         كارت يطلع فوق نص الهيرو اللي لسه بيتحرك. */
+      var d = (products.length - 1 - j) * 0.06;
+      var t = ease(c01((pt - d) / 0.30));
       products[j].style.opacity = t.toFixed(3);
       products[j].style.transform = 'translateY(' + ((1 - t) * 26).toFixed(1) + 'px)';
     }
