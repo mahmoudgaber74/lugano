@@ -83,7 +83,7 @@
     color:var(--ink);
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .scroller{position:relative;height:180vh}
+  .scroller{position:relative;height:210vh}
   .stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:var(--bg-1);--g-center:.5}
 
   /* ---------- البانل ---------- */
@@ -208,7 +208,7 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:480px){
-    .scroller{height:160vh}
+    .scroller{height:210vh}
     .stage{--g-center:.435}
     .panel{left:0;right:0;top:0;bottom:0;border-radius:0}
     .nav{height:70px;padding:0 18px}
@@ -1147,9 +1147,16 @@
     campaign: [ 0.500, 0.640],
     final:    [ 0.680, 0.830]
   };
-  var HERO_OUT = 0.24;         /* الهيرو يختفي */
-  var GT   = [0.18, 0.52];     /* اللوجو ينزل ويكبر */
-  var PD   = [0.28, 0.58];     /* كروت المنتجات */
+  /* آخر كي فريم في التايملاين (كروت المنتجات) بيخلص عند 0.58، يعني كان
+     آخر 42% من مسافة السكرول فاضي. بنمدّ التايملاين على المسافة كلها عشان
+     الحركة تاخد وقتها وتخلص بالظبط لحظة ما السكشن يتفكّ. */
+  var P_END = 0.58;
+
+  var SPAN = 0.94;   /* الحركة تخلص عند 94% من المسافة، فآخر 6% وقفة قصيرة قبل ما السكشن يتفكّ */
+  function kf(v){ return v / P_END * SPAN; }   /* كل كي فريم ممدود على المسافة كلها */
+  var HERO_OUT = kf(0.24);          /* الهيرو يختفي */
+  var GT   = [kf(0.18), kf(0.52)];  /* اللوجو ينزل ويكبر */
+  var PD   = [kf(0.28), kf(0.58)];  /* كروت المنتجات */
 
   var gBase = parseFloat(getComputedStyle(gmark).fontSize) || 26;
   var gMax = 300, dy = 0;
