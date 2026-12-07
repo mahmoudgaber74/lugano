@@ -78,13 +78,13 @@
     font-family:var(--font);background:var(--page);color:var(--ink);
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .scroller{position:relative;height:700vh}
-  .stage{position:sticky;top:0;height:100vh;width:100vw;overflow:hidden;background:var(--page);--g-center:.5}
+  .scroller{position:relative;height:210vh}
+  .stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:var(--page);--g-center:.5}
 
   /* ---------- البانل ---------- */
   .panel{
-    position:absolute;left:30px;right:30px;top:26px;bottom:58px;
-    border-radius:var(--panel-radius);overflow:hidden;
+    position:absolute;left:0;right:0;top:0;bottom:0;
+    border-radius:0;overflow:hidden;
     background:
       radial-gradient(760px 620px at 24% 86%, var(--glow-warm), transparent 68%),
       radial-gradient(640px 520px at 92% -10%, var(--glow-cool), transparent 70%),
@@ -112,7 +112,8 @@
   h1{margin-top:20px;font-size:88px;line-height:1.45;font-weight:900;color:var(--ink);letter-spacing:0}
   h1 em{font-style:normal;color:var(--accent)}
   .l2wrap{position:relative;display:block;height:1.45em}
-  .l2{position:absolute;top:0;right:0;left:0;white-space:nowrap;will-change:transform,opacity}
+  .l2{position:absolute;top:0;right:0;left:0;white-space:nowrap;opacity:0}
+  .l2[data-line="campaign"]{opacity:1}
 
   /* ---------- الفقرة + CTA ---------- */
   .aside{position:absolute;top:134px;left:56px;width:356px;text-align:right;z-index:30}
@@ -127,6 +128,7 @@
   /* ---------- الفان ---------- */
   .fan{position:absolute;left:0;right:0;top:430px;height:470px;z-index:10}
   .cardset{position:absolute;inset:0}
+  .cardset:not([data-set="campaign"]){display:none}
   .card{
     position:absolute;border-radius:var(--radius);overflow:hidden;
     box-shadow:var(--shadow);
@@ -172,7 +174,7 @@
   .stat-l .txt{text-align:right}
 
   /* ---------- البادج + حرف الـ g ---------- */
-  .badge{position:absolute;left:50%;margin-left:-46px;bottom:12px;width:92px;height:92px;z-index:50;display:flex;align-items:center;justify-content:center}
+  .badge{position:absolute;left:50%;margin-left:-46px;bottom:34px;width:92px;height:92px;z-index:50;display:flex;align-items:center;justify-content:center}
   .ring{position:absolute;inset:0;border-radius:50%;
     background:radial-gradient(circle at 34% 26%, var(--badge-gloss), transparent 58%), var(--badge-bg);
     border:1px solid var(--hair);box-shadow:var(--badge-shadow);}
@@ -197,9 +199,9 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:480px){
-    .scroller{height:620vh}
+    .scroller{height:200vh}
     .stage{--g-center:.435}
-    .panel{left:10px;right:10px;top:10px;bottom:44px;border-radius:26px}
+    .panel{left:0;right:0;top:0;bottom:0;border-radius:0}
     .nav{height:70px;padding:0 18px}
     .links,.nav-cta{display:none}
     .burger{display:flex}
@@ -226,7 +228,7 @@
     .c-right{--r:9deg;  left:50%;margin-left:60px;  top:18px; width:190px;height:400px}
 
     .stat{display:none}
-    .badge{width:68px;height:68px;margin-left:-34px;bottom:10px}
+    .badge{width:68px;height:68px;margin-left:-34px;bottom:28px}
     .ring::before{inset:5px}
     .gmark{font-size:20px}
 
@@ -1135,9 +1137,9 @@
     campaign: [ 0.500, 0.640],
     final:    [ 0.680, 0.830]
   };
-  var FADE = [0.830, 0.880];   /* الهيرو يختفي */
-  var GT   = [0.870, 0.950];   /* الـ g ينزل ويكبر */
-  var PD   = [0.950, 1.000];   /* كروت المنتجات */
+  var HERO_OUT = 0.24;         /* الهيرو يختفي */
+  var GT   = [0.18, 0.52];     /* اللوجو ينزل ويكبر */
+  var PD   = [0.28, 0.58];     /* كروت المنتجات */
 
   var gBase = parseFloat(getComputedStyle(gmark).fontSize) || 26;
   var gMax = 300, dy = 0;
@@ -1157,26 +1159,11 @@
     var max = Math.max(1, scroller.offsetHeight - window.innerHeight);
     var p = c01(window.scrollY / max);
 
-    for (var k in W){
-      var a = W[k][0], b = W[k][1];
-      var kids = [].slice.call(sets[k].children);
-      for (var i = 0; i < kids.length; i++){
-        var d  = i * 0.012;
-        var ti = ease(c01((p - (a - 0.05 - d)) / 0.05));
-        var to = ease(c01((p - (b + d)) / 0.055));
-        kids[i].style.opacity = (ti * (1 - to)).toFixed(3);
-        var y = (1 - ti) * 72 + to * 86;
-        kids[i].style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(calc(var(--r) + ' + (to * 5).toFixed(2) + 'deg))';
-      }
-      var ln = lines[k];
-      var li = ease(c01((p - (a - 0.035)) / 0.035));
-      var lo = ease(c01((p - (b + 0.005)) / 0.035));
-      ln.style.opacity = (li * (1 - lo)).toFixed(3);
-      ln.style.transform = 'translateY(' + ((1 - li) * 16 - lo * 16).toFixed(1) + 'px)';
+    var hf = ease(c01(p / HERO_OUT));
+    for (var h = 0; h < heroEls.length; h++){
+      heroEls[h].style.opacity = (1 - hf).toFixed(3);
+      heroEls[h].style.transform = 'translateY(' + (-24 * hf).toFixed(1) + 'px)';
     }
-
-    var hf = ease(c01((p - FADE[0]) / (FADE[1] - FADE[0])));
-    for (var h = 0; h < heroEls.length; h++) heroEls[h].style.opacity = (1 - hf).toFixed(3);
 
     var gt = ease(c01((p - GT[0]) / (GT[1] - GT[0])));
     gmark.style.fontSize  = (gBase + (gMax - gBase) * gt).toFixed(1) + 'px';
@@ -1185,7 +1172,7 @@
 
     var pt = c01((p - PD[0]) / (PD[1] - PD[0]));
     for (var j = 0; j < products.length; j++){
-      var t = ease(c01((pt - j * 0.10) / 0.45));
+      var t = ease(c01((pt - j * 0.08) / 0.35));
       products[j].style.opacity = t.toFixed(3);
       products[j].style.transform = 'translateY(' + ((1 - t) * 26).toFixed(1) + 'px)';
     }
