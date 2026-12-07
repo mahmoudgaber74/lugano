@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08160F">
 <title>لوجانو — الهيرو</title>
 <style>
   /* ============================================================
@@ -76,11 +78,13 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:auto}
   body{
-    font-family:var(--font);background:var(--page);color:var(--ink);
+    font-family:var(--font);
+    background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
+    color:var(--ink);
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
   .scroller{position:relative;height:210vh}
-  .stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:var(--page);--g-center:.5}
+  .stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:var(--bg-1);--g-center:.5}
 
   /* ---------- البانل ---------- */
   .panel{
@@ -204,8 +208,8 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:480px){
-    .scroller{height:200vh}
-    .stage{--g-center:.435}
+    .scroller{height:210vh}
+    .stage{--g-center:.385}
     .panel{left:0;right:0;top:0;bottom:0;border-radius:0}
     .nav{height:70px;padding:0 18px}
     .links,.nav-cta{display:none}
@@ -248,6 +252,9 @@
     .p4{right:16px;bottom:64px}
   }
 </style>
+<link rel="preload" href="fonts/zain-rounded-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alex-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alex-600-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/inter.css">
 <link rel="stylesheet" href="fonts/alexandria.css">
 <link rel="stylesheet" href="fonts/zain-rounded.css">
@@ -261,18 +268,17 @@
    ══════════════════════════════════════════════════════════════ */
 #lg-generator{
   --lgx-mono:'IBM Plex Mono',ui-monospace,monospace;
-  background:var(--page);
-  padding:0 30px 30px;overflow-x:clip;
+  background:transparent;
+  padding:0;overflow-x:clip;
 }
 #lg-generator .lgx-panel{
-  border-radius:var(--panel-radius);overflow:hidden;
+  border-radius:0;overflow:hidden;border-top:1px solid var(--hair);
   background:
     radial-gradient(760px 620px at 78% 96%, var(--glow-warm), transparent 68%),
     radial-gradient(640px 520px at 4% -10%, var(--glow-cool), transparent 70%),
     radial-gradient(1180px 900px at 50% 44%, transparent 40%, var(--vignette) 100%),
-    linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
-  box-shadow:var(--panel-shadow);
-  padding:52px 54px 44px;
+    linear-gradient(180deg,var(--bg-2) 0%,var(--bg-1) 100%);
+  padding:76px 54px 74px;
 }
 #lg-generator .lgx-gen{
   display:grid;grid-template-columns:560px minmax(0,1fr);gap:50px;align-items:center;
@@ -412,8 +418,6 @@
 #lg-generator.is-in .lgx-th:nth-child(3){transition-delay:.66s}
 #lg-generator.is-in .lgx-th:nth-child(4){transition-delay:.72s}
 /* لمعة التوليد */
-.lgx-poster.is-gen::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:.22;animation:lgx-flash .5s ease forwards;pointer-events:none}
-@keyframes lgx-flash{to{opacity:0}}
 
 /* ── ريسبونسيف ─────────────────────────────────────────── */
 @media (max-width:1240px){
@@ -423,8 +427,8 @@
   .lgx-spec{display:none}
 }
 @media (max-width:760px){
-  #lg-generator{padding:0 10px 18px}
-  #lg-generator .lgx-panel{padding:30px 20px 26px;border-radius:26px}
+  #lg-generator{padding:0}
+  #lg-generator .lgx-panel{padding:44px 20px 44px;border-radius:0}
   .lgx-h2{font-size:31px;margin-top:12px;line-height:1.4}
   .lgx-sub{font-size:12.5px;line-height:1.85;margin-top:12px}
   .lgx-flabel{margin-top:22px}
@@ -450,16 +454,15 @@
 /* ══════════════════════════════════════════════════════════════
    BLOCK: شغلنا + الحيطة — #lg-work
    ══════════════════════════════════════════════════════════════ */
-#lg-work{--lgw-mono:'IBM Plex Mono',ui-monospace,monospace;background:var(--page);padding:0 30px 30px}
+#lg-work{--lgw-mono:'IBM Plex Mono',ui-monospace,monospace;background:transparent;padding:0}
 #lg-work .lgw-panel{
-  border-radius:var(--panel-radius);overflow:hidden;
+  border-radius:0;overflow:hidden;border-top:1px solid var(--hair);
   background:
     radial-gradient(760px 620px at 78% 6%, var(--glow-warm), transparent 68%),
     radial-gradient(640px 520px at 6% 104%, var(--glow-cool), transparent 70%),
     radial-gradient(1180px 900px at 50% 44%, transparent 40%, var(--vignette) 100%),
     linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
-  box-shadow:var(--panel-shadow);
-  padding:46px 54px 50px;
+  padding:70px 54px 56px;
 }
 
 /* ── هيدر السكشن ──────────────────────────────────────── */
@@ -586,8 +589,8 @@
   .lgw-p1 .cap2{inset-inline:auto 16px}
 }
 @media (max-width:760px){
-  #lg-work{padding:0 10px 18px}
-  #lg-work .lgw-panel{padding:28px 18px 30px;border-radius:26px}
+  #lg-work{padding:0}
+  #lg-work .lgw-panel{padding:44px 18px 52px;border-radius:0}
   .lgw-whead{flex-direction:column;align-items:flex-start;gap:14px}
   .lgw-h2{font-size:29px;line-height:1.42;margin-top:12px}
   .lgw-wmeta{align-items:flex-start;flex-direction:row;gap:14px;flex-wrap:wrap;padding-bottom:0}
@@ -1129,8 +1132,11 @@
   document.querySelectorAll('.cardset').forEach(function(s){ sets[s.dataset.set] = s; });
   document.querySelectorAll('.l2').forEach(function(l){ lines[l.dataset.line] = l; });
   var products = [].slice.call(document.querySelectorAll('.pcard'));
-  var heroEls  = [document.querySelector('.headline'), document.querySelector('.aside'),
-                  document.querySelector('.fan')].concat([].slice.call(document.querySelectorAll('.stat')));
+  /* النص بيخرج الأول، والفان (الموبايلات) بيفضل شايل الكادر لوحده لحد ما
+     كروت المنتجات تدخل، فالفراغ في النص بيبقى فيه حاجة كبيرة على الشاشة. */
+  var heroEls  = [document.querySelector('.headline'), document.querySelector('.aside')]
+                  .concat([].slice.call(document.querySelectorAll('.stat')));
+  var fanEl    = document.querySelector('.fan');
 
   /* الحالة الأخيرة = كارت من كل نوع */
   [['brand','c-left'],['build','c-mid'],['campaign','c-right']].forEach(function(pair){
@@ -1144,9 +1150,15 @@
     campaign: [ 0.500, 0.640],
     final:    [ 0.680, 0.830]
   };
-  var HERO_OUT = 0.24;         /* الهيرو يختفي */
-  var GT   = [0.18, 0.52];     /* اللوجو ينزل ويكبر */
-  var PD   = [0.28, 0.58];     /* كروت المنتجات */
+  /* الكي فريمات بقت بنسب من مسافة السكرول كلها (0 = أول السكشن، 1 = لحظة
+     ما يتفكّ). الحركة تخلص عند 0.90 و0.10 الباقية وقفة على الشكل النهائي.
+     الفازات متراكبة شوية عشان نص المسافة يبقى فيه حاجة كبيرة على الشاشة
+     مش لوجو صغير في الفراغ. */
+  var HERO_OUT = 0.26;              /* نص الهيرو يخرج قبل ما أي كارت يطلع */
+  var FAN_G = [0.05, 0.35];         /* الفان يكبر ويملأ الكادر بعد خروج النص */
+  var FAN_F = [0.30, 0.46];         /* وبعدين ينسحب بسرعة قبل الكروت */
+  var GT   = [0.04, 0.50];          /* اللوجو ينزل ويكبر في النص */
+  var PD   = [0.34, 0.72];          /* الكروت بعد ما الفان يختفي خالص */
 
   var gBase = parseFloat(getComputedStyle(gmark).fontSize) || 26;
   var gMax = 300, dy = 0;
@@ -1159,7 +1171,8 @@
     var br = badge.getBoundingClientRect();
     var ratio = parseFloat(getComputedStyle(stage).getPropertyValue('--g-center')) || 0.5;
     dy = (sr.height * ratio) - (br.top + br.height / 2 - sr.top);
-    gMax = Math.min(sr.height * 0.30, sr.width * 0.34, 300);
+    var fw = window.innerWidth <= 480 ? 0.44 : 0.34;
+    gMax = Math.min(sr.height * 0.30, sr.width * fw, 300);
   }
 
   function render(){
@@ -1172,6 +1185,14 @@
       heroEls[h].style.transform = 'translateY(' + (-24 * hf).toFixed(1) + 'px)';
     }
 
+    var gf = ease(c01((p - FAN_G[0]) / (FAN_G[1] - FAN_G[0])));
+    var ff = ease(c01((p - FAN_F[0]) / (FAN_F[1] - FAN_F[0])));
+    /* الفان بيكبر ويملأ الكادر بعد ما النص يخرج (فمفيش تراكب نص)، وبعدين
+       ينسحب قبل ما الكروت تدخل — فمفيش لحظة الكادر فيها فاضي. */
+    fanEl.style.transformOrigin = '50% 100%';
+    fanEl.style.opacity   = (1 - ff).toFixed(3);
+    fanEl.style.transform = 'translateY(' + (-70 * gf).toFixed(1) + 'px) scale(' + (1 + 0.45 * gf).toFixed(3) + ')';
+
     var gt = ease(c01((p - GT[0]) / (GT[1] - GT[0])));
     gmark.style.fontSize  = (gBase + (gMax - gBase) * gt).toFixed(1) + 'px';
     gmark.style.transform = 'translateY(' + (dy * gt).toFixed(1) + 'px)';
@@ -1179,7 +1200,10 @@
 
     var pt = c01((p - PD[0]) / (PD[1] - PD[0]));
     for (var j = 0; j < products.length; j++){
-      var t = ease(c01((pt - j * 0.08) / 0.35));
+      /* الكروت اللي تحت تطلع الأول (ترتيبها في الـDOM آخر حاجة) عشان مفيش
+         كارت يطلع فوق نص الهيرو اللي لسه بيتحرك. */
+      var d = (products.length - 1 - j) * 0.06;
+      var t = ease(c01((pt - d) / 0.30));
       products[j].style.opacity = t.toFixed(3);
       products[j].style.transform = 'translateY(' + ((1 - t) * 26).toFixed(1) + 'px)';
     }
@@ -1200,5 +1224,265 @@
   measure(); render();
 })();
 </script>
+
+<!-- ══════════════════════════════════════════════════════════════
+     BLOCK: الخدمات + الأرقام + عننا + تواصل + الفوتر
+     ══════════════════════════════════════════════════════════════ -->
+<style>
+  :root{--rv-ease:cubic-bezier(.2,.75,.2,1)}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .75s var(--rv-ease),transform .75s var(--rv-ease);transition-delay:var(--d,0ms)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  .lgsec{padding:86px 54px 96px;border-top:1px solid var(--hair);position:relative;overflow:hidden}
+  .lgsec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:34px}
+  .lgkick{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+  .lgkick i{width:26px;height:1px;background:var(--accent);display:block;flex:none}
+  .lgsec-h2{margin-top:16px;font-size:48px;line-height:1.34;font-weight:800;color:var(--ink);max-width:16em}
+  .lgsec-h2 em{font-style:normal;color:var(--accent)}
+  .lgsec-sub{margin-top:16px;font-size:14.5px;line-height:1.95;color:var(--ink-2);max-width:34em}
+
+  /* ── الخدمات ─────────────────────────────────────────── */
+  #lg-services{background:
+      radial-gradient(720px 520px at 88% 4%, var(--glow-warm), transparent 70%),
+      linear-gradient(180deg,var(--bg-2) 0%,var(--bg-1) 100%)}
+  #lg-services .lgs-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:64px;align-items:start}
+  #lg-services .lgs-left{position:sticky;top:90px}
+  .lgs-list{margin-top:6px}
+  .lgs-row{display:grid;grid-template-columns:52px minmax(0,1fr) 34px;gap:20px;align-items:center;
+    padding:26px 4px;border-bottom:1px solid rgba(247,243,233,.12);position:relative;transition:padding .4s var(--rv-ease)}
+  .lgs-row:first-child{border-top:1px solid rgba(247,243,233,.12)}
+  .lgs-row::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:right;transition:transform .55s var(--rv-ease)}
+  .lgs-row:hover::after{transform:scaleX(1)}
+  .lgs-row:hover{padding-inline-start:14px}
+  .lgs-num{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--ink-4)}
+  .lgs-title{font-size:29px;font-weight:700;color:var(--ink);line-height:1.3}
+  .lgs-desc{margin-top:7px;font-size:13.5px;line-height:1.85;color:var(--ink-2);max-width:38em}
+  .lgs-arw{width:34px;height:34px;border:1px solid rgba(247,243,233,.22);border-radius:50%;display:grid;place-items:center;
+    color:var(--ink-3);transition:background .4s var(--rv-ease),color .4s var(--rv-ease),border-color .4s var(--rv-ease)}
+  .lgs-row:hover .lgs-arw{background:var(--accent);border-color:var(--accent);color:#FFF8EE}
+  .lgs-arw svg{width:14px;height:14px}
+
+  /* ── الأرقام ─────────────────────────────────────────── */
+  #lg-numbers{background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);padding-top:74px;padding-bottom:74px}
+  .lgn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+  .lgn-cell{padding:6px 30px;border-inline-start:1px solid rgba(247,243,233,.12)}
+  .lgn-cell:first-child{border-inline-start:0;padding-inline-start:0}
+  .lgn-n{font-family:'IBM Plex Mono',monospace;font-size:68px;line-height:1;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lgn-n b{font-weight:400;color:var(--accent)}
+  .lgn-l{margin-top:14px;font-size:13px;color:var(--ink-3);line-height:1.7}
+
+  /* ── عننا ────────────────────────────────────────────── */
+  #lg-about{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg-1) 100%)}
+  .lga-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:64px;align-items:start}
+  .lga-state{font-size:40px;line-height:1.5;font-weight:800;color:var(--ink);max-width:22em}
+  .lga-state em{font-style:normal;color:var(--accent)}
+  .lga-p{margin-top:22px;font-size:14.5px;line-height:2.05;color:var(--ink-2);max-width:38em}
+  .lga-card{background:var(--page);color:var(--bg-1);border-radius:26px;padding:30px 30px 24px;position:relative;overflow:hidden}
+  .lga-card .wordmark{font-size:38px;font-weight:800;color:var(--bg-1);line-height:1.15}
+  .lga-card .wm-sub{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:rgba(8,22,15,.5)}
+  .lga-card h3{margin-top:22px;font-size:21px;font-weight:800;line-height:1.4;color:var(--bg-1)}
+  .lga-facts{margin-top:20px}
+  .lga-fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(8,22,15,.14);font-size:12.5px}
+  .lga-fact span{color:rgba(8,22,15,.55)}
+  .lga-fact b{font-weight:600;color:var(--bg-1)}
+  .lga-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:46px}
+  .lga-prod{border:1px solid rgba(247,243,233,.14);border-radius:18px;padding:18px 18px 16px;transition:border-color .4s var(--rv-ease),background .4s var(--rv-ease)}
+  .lga-prod:hover{border-color:rgba(234,112,36,.55);background:rgba(234,112,36,.06)}
+  .lga-prod b{display:block;font-size:15.5px;font-weight:700;color:var(--ink)}
+  .lga-prod span{display:block;margin-top:6px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+
+  /* ── تواصل ───────────────────────────────────────────── */
+  #lg-contact{background:
+      radial-gradient(760px 560px at 50% 108%, var(--glow-warm), transparent 68%),
+      linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
+      text-align:center;padding-top:110px;padding-bottom:120px}
+  .lgc-h2{font-size:74px;line-height:1.24;font-weight:800;color:var(--ink)}
+  .lgc-h2 em{font-style:normal;color:var(--accent)}
+  .lgc-p{margin:22px auto 0;font-size:15px;line-height:1.9;color:var(--ink-2);max-width:36em}
+  .lgc-btns{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  .lgc-btn{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;
+    font-size:15px;font-weight:700;text-decoration:none;transition:transform .35s var(--rv-ease),background .35s var(--rv-ease),color .35s var(--rv-ease)}
+  .lgc-btn.primary{background:var(--accent);color:#FFF8EE}
+  .lgc-btn.primary:hover{transform:translateY(-2px);background:var(--accent-2)}
+  .lgc-btn.ghost{border:1px solid rgba(247,243,233,.26);color:var(--ink)}
+  .lgc-btn.ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .lgc-note{margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-4)}
+
+  /* ── الفوتر ──────────────────────────────────────────── */
+  #lg-footer{background:var(--bg-2);border-top:1px solid var(--hair);padding:54px 54px 40px}
+  .lgf-top{display:flex;justify-content:space-between;gap:50px;align-items:flex-start;flex-wrap:wrap}
+  .lgf-brand{display:flex;align-items:center;gap:14px}
+  .lgf-brand img{width:38px;height:auto}
+  .lgf-brand b{font-size:22px;font-weight:800;color:var(--ink)}
+  .lgf-brand span{display:block;font-size:11.5px;color:var(--ink-4);margin-top:3px}
+  .lgf-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .lgf-col b{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--ink-4);text-transform:uppercase}
+  .lgf-col a{display:block;margin-top:11px;font-size:13.5px;color:var(--ink-2);text-decoration:none;transition:color .3s}
+  .lgf-col a:hover{color:var(--accent)}
+  .lgf-bottom{margin-top:46px;padding-top:20px;border-top:1px solid rgba(247,243,233,.1);
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-4)}
+
+  @media (max-width:980px){
+    .lgsec{padding:56px 22px 62px}
+    .lgsec-h{flex-direction:column;align-items:flex-start;gap:14px}
+    .lgsec-h2{font-size:31px}
+    #lg-services .lgs-grid{grid-template-columns:1fr;gap:26px}
+    #lg-services .lgs-left{position:static}
+    .lgs-row{grid-template-columns:34px minmax(0,1fr);gap:14px;padding:20px 0}
+    .lgs-arw{display:none}
+    .lgs-title{font-size:21px}
+    .lgs-desc{font-size:12.5px}
+    .lgn-grid{grid-template-columns:1fr 1fr}
+    .lgn-cell{padding:18px 18px 6px;border-inline-start:0;border-top:1px solid rgba(247,243,233,.12)}
+    .lgn-cell:nth-child(1),.lgn-cell:nth-child(2){border-top:0}
+    .lgn-n{font-size:44px}
+    .lga-grid{grid-template-columns:1fr;gap:32px}
+    .lga-state{font-size:26px}
+    .lga-prods{grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+    .lgc-h2{font-size:38px}
+    .lgsec-h2{font-size:28px}
+    #lg-contact{padding:72px 22px 80px}
+    #lg-footer{padding:40px 22px 30px}
+    .lgf-cols{gap:34px}
+  }
+</style>
+
+<section class="lgsec" id="lg-services" aria-labelledby="lgs-h2">
+  <div class="lgs-grid">
+    <div class="lgs-left">
+      <div class="lgkick rv"><i></i>خدماتنا</div>
+      <h2 class="lgsec-h2 rv" id="lgs-h2" style="--d:60ms">من الاسم<br>لآخر <em>سطر كود</em>.</h2>
+      <p class="lgsec-sub rv" style="--d:120ms">بنشتغل على المنتج كله، مش حتة منه. الهوية والموقع والنظام والمحتوى بيطلعوا من نفس الفريق، عشان الشكل يبقى واحد في كل حاجة الناس تشوفها.</p>
+    </div>
+    <div class="lgs-list">
+      <div class="lgs-row rv" style="--d:40ms"><div class="lgs-num">01</div><div><div class="lgs-title">هوية بصرية</div><div class="lgs-desc">شعار ونظام ألوان وخطوط ودليل استخدام، بيشتغل على الموقع والطباعة والسوشيال من غير ما يتفكك.</div></div><div class="lgs-arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div></div>
+      <div class="lgs-row rv" style="--d:90ms"><div class="lgs-num">02</div><div><div class="lgs-title">مواقع ومنصات</div><div class="lgs-desc">موقع تعريفي بيوقف الناس، أو منصة ويب كاملة: تسجيل، اشتراكات، مدفوعات، ولوحة تحكم.</div></div><div class="lgs-arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div></div>
+      <div class="lgs-row rv" style="--d:140ms"><div class="lgs-num">03</div><div><div class="lgs-title">أنظمة إدارة</div><div class="lgs-desc">أكاديميات، مطاعم، مدارس، شركات. نظام على مقاس الشغل نفسه، بتقارير بتفهمها من أول نظرة.</div></div><div class="lgs-arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div></div>
+      <div class="lgs-row rv" style="--d:190ms"><div class="lgs-num">04</div><div><div class="lgs-title">تجربة موبايل</div><div class="lgs-desc">أغلب الناس هتشوفك من الموبايل، فبنبني على الموبايل الأول وبعدين نوسّع للشاشة الكبيرة.</div></div><div class="lgs-arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div></div>
+      <div class="lgs-row rv" style="--d:240ms"><div class="lgs-num">05</div><div><div class="lgs-title">سوشيال ومحتوى</div><div class="lgs-desc">إدارة صفحات، ريلز وموشن، وكلام بيتبني على المنتج نفسه مش على ترند بيخلص بكرة.</div></div><div class="lgs-arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="lgsec" id="lg-numbers" aria-labelledby="lgn-h2">
+  <div class="lgsec-h">
+    <div>
+      <div class="lgkick rv"><i></i>بالأرقام</div>
+      <h2 class="lgsec-h2 rv" id="lgn-h2" style="--d:60ms">شغل بيتعدّ، مش <em>كلام</em>.</h2>
+    </div>
+  </div>
+  <div class="lgn-grid">
+    <div class="lgn-cell rv" style="--d:40ms"><div class="lgn-n" data-count="6">٠</div><div class="lgn-l">منتجات من إنتاجنا<br>شغالة النهاردة</div></div>
+    <div class="lgn-cell rv" style="--d:90ms"><div class="lgn-n" data-count="24">٠</div><div class="lgn-l">قطعة تصميم<br>على حيطة الشغل</div></div>
+    <div class="lgn-cell rv" style="--d:140ms"><div class="lgn-n" data-count="6">٠</div><div class="lgn-l">مجالات بنشتغل فيها<br>من الهوية للنظام</div></div>
+    <div class="lgn-cell rv" style="--d:190ms"><div class="lgn-n"><b>٢٠٢٦</b></div><div class="lgn-l">بداية الشركة<br>القاهرة · السعودية</div></div>
+  </div>
+</section>
+
+<section class="lgsec" id="lg-about" aria-labelledby="lga-h2">
+  <div class="lga-grid">
+    <div>
+      <div class="lgkick rv"><i></i>عننا</div>
+      <h2 class="lga-state rv" id="lga-h2" style="--d:60ms">لوجانو شركة <em>تصميم وتقنية</em>. بنصمم الهوية، وبنبني المنصة اللي بتشغّلها.</h2>
+      <p class="lga-p rv" style="--d:120ms">فريق في القاهرة بيشتغل مع عملاء في السعودية والخليج. بدأنا ٢٠٢٦ بمنتجات بنيتها بنفسنا — نظام أكاديميات، منيو إلكتروني، برنامج ولاء، منصة امتحانات — وبنستخدم نفس الطريقة مع كل عميل: نفهم الشغل الأول، بعدين نصمم، بعدين نكتب الكود.</p>
+    </div>
+    <div class="lga-card rv" style="--d:100ms">
+      <div class="wordmark">لوجانو</div>
+      <div class="wm-sub">LOGANO INFORMATION TECHNOLOGY</div>
+      <h3>شركة لوجانو لتكنولوجيا المعلومات</h3>
+      <div class="lga-facts">
+        <div class="lga-fact"><span>المقر</span><b>القاهرة، مصر</b></div>
+        <div class="lga-fact"><span>السوق</span><b>السعودية والخليج</b></div>
+        <div class="lga-fact"><span>التأسيس</span><b>٢٠٢٦</b></div>
+        <div class="lga-fact"><span>الفريق</span><b>تصميم · تطوير · محتوى</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="lga-prods">
+    <div class="lga-prod rv" style="--d:40ms"><b>AcademySport</b><span>إدارة أكاديميات رياضية: اشتراكات وحضور ومدفوعات</span></div>
+    <div class="lga-prod rv" style="--d:80ms"><b>فاتورة</b><span>فواتير ومحاسبة للشركات الصغيرة، بعروض أسعار وتقارير</span></div>
+    <div class="lga-prod rv" style="--d:120ms"><b>QR Menu</b><span>منيو إلكتروني للمطاعم يتفتح بمسح كود</span></div>
+    <div class="lga-prod rv" style="--d:160ms"><b>Examify</b><span>منصة امتحانات وتصحيح للمدارس والمدرسين</span></div>
+    <div class="lga-prod rv" style="--d:200ms"><b>نبتة</b><span>برنامج ولاء ومكافآت للمقاهي والمطاعم</span></div>
+    <div class="lga-prod rv" style="--d:240ms"><b>لوجانو</b><span>الهوية والموقع اللي بتقراه دلوقتي</span></div>
+  </div>
+</section>
+
+<section class="lgsec" id="lg-contact" aria-labelledby="lgc-h2">
+  <div class="lgkick rv" style="justify-content:center"><i></i>تواصل</div>
+  <h2 class="lgc-h2 rv" id="lgc-h2" style="--d:60ms">خلّينا نبني<br>الحاجة <em>الجاية</em>.</h2>
+  <p class="lgc-p rv" style="--d:120ms">ابعت لنا فكرة المشروع في سطرين. لو محتاج هوية أو موقع أو نظام، بنرد عليك بالخطوة الأولى والسعر في نفس اليوم.</p>
+  <div class="lgc-btns rv" style="--d:180ms">
+    <a class="lgc-btn primary" href="#" data-contact="whatsapp">كلّمنا على واتساب</a>
+    <a class="lgc-btn ghost" href="#" data-contact="email">ابعت إيميل</a>
+  </div>
+  <div class="lgc-note rv" style="--d:240ms">الأحد – الخميس · القاهرة · رد في نفس اليوم</div>
+</section>
+
+<footer id="lg-footer">
+  <div class="lgf-top">
+    <div class="lgf-brand">
+      <img src="mark.svg" alt="لوجانو">
+      <div><b>لوجانو</b><span>شركة تصميم وتقنية · القاهرة</span></div>
+    </div>
+    <div class="lgf-cols">
+      <div class="lgf-col"><b>الموقع</b>
+        <a href="#lg-services">خدماتنا</a>
+        <a href="#lg-work">شغلنا</a>
+        <a href="#lg-generator">مولّد الهوية</a>
+        <a href="#lg-about">عننا</a>
+      </div>
+      <div class="lgf-col"><b>المنتجات</b>
+        <a href="#">AcademySport</a>
+        <a href="#">فاتورة</a>
+        <a href="#">QR Menu</a>
+        <a href="#">Examify</a>
+      </div>
+      <div class="lgf-col"><b>تواصل</b>
+        <a href="#" data-contact="whatsapp">واتساب</a>
+        <a href="#" data-contact="email">إيميل</a>
+        <a href="#" data-contact="instagram">إنستجرام</a>
+        <a href="#" data-contact="tiktok">تيك توك</a>
+      </div>
+    </div>
+  </div>
+  <div class="lgf-bottom">
+    <span>© ٢٠٢٦ لوجانو. كل الحقوق محفوظة.</span>
+    <span>صُنع في القاهرة · لوجانو</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.16, rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){ io.observe(e); });
+
+  function toArabic(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  var nums = document.querySelectorAll('[data-count]');
+  var nio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target, target = +el.getAttribute('data-count'), t0 = performance.now();
+      function step(t){
+        var p = Math.min(1,(t-t0)/900), eased = 1-Math.pow(1-p,3);
+        el.textContent = toArabic(Math.round(target*eased));
+        if (p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      nio.unobserve(el);
+    });
+  }, {threshold:0.5});
+  nums.forEach(function(e){ nio.observe(e); });
+})();
+</script>
+
 </body>
 </html>
