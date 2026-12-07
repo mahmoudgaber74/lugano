@@ -209,7 +209,7 @@
   /* ---------- mobile ---------- */
   @media (max-width:480px){
     .scroller{height:210vh}
-    .stage{--g-center:.385}
+    .stage{--g-center:.28}
     .panel{left:0;right:0;top:0;bottom:0;border-radius:0}
     .nav{height:70px;padding:0 18px}
     .links,.nav-cta{display:none}
@@ -246,10 +246,10 @@
     .pcard .pi svg{width:14px;height:14px}
     .pcard h3{font-size:12px}
     .pcard p{font-size:9.5px;line-height:1.7;margin-top:5px}
-    .p1{left:16px;top:auto;bottom:224px}
-    .p2{right:16px;top:auto;bottom:224px}
-    .p3{left:16px;bottom:64px}
-    .p4{right:16px;bottom:64px}
+    .p1{left:16px;top:auto;bottom:330px}
+    .p2{right:16px;top:auto;bottom:330px}
+    .p3{left:16px;bottom:170px}
+    .p4{right:16px;bottom:170px}
   }
 </style>
 <link rel="preload" href="fonts/zain-rounded-ar.woff2" as="font" type="font/woff2" crossorigin>
@@ -1158,7 +1158,10 @@
   var FAN_G = [0.05, 0.35];         /* الفان يكبر ويملأ الكادر بعد خروج النص */
   var FAN_F = [0.30, 0.46];         /* وبعدين ينسحب بسرعة قبل الكروت */
   var GT   = [0.04, 0.50];          /* اللوجو ينزل ويكبر في النص */
-  var PD   = [0.34, 0.72];          /* الكروت بعد ما الفان يختفي خالص */
+  /* نافذة كل كارت بنسب من مسافة السكرول كلها (بداية، نهاية). الترتيب: الكارت
+     اللي تحت يمين الأول، وبعده اللي تحت شمال، وأخيراً اللي فوق — لأن النص
+     بيسيب المكان قبل ما الكروت تبدأ. آخر كارت بيخلص عند 0.94. */
+  var PW = [[0.30,0.62],[0.34,0.66],[0.42,0.80],[0.50,0.94]];
 
   var gBase = parseFloat(getComputedStyle(gmark).fontSize) || 26;
   var gMax = 300, dy = 0;
@@ -1171,7 +1174,7 @@
     var br = badge.getBoundingClientRect();
     var ratio = parseFloat(getComputedStyle(stage).getPropertyValue('--g-center')) || 0.5;
     dy = (sr.height * ratio) - (br.top + br.height / 2 - sr.top);
-    var fw = window.innerWidth <= 480 ? 0.44 : 0.34;
+    var fw = window.innerWidth <= 480 ? 0.58 : 0.34;
     gMax = Math.min(sr.height * 0.30, sr.width * fw, 300);
   }
 
@@ -1198,12 +1201,12 @@
     gmark.style.transform = 'translateY(' + (dy * gt).toFixed(1) + 'px)';
     ring.style.opacity    = (1 - c01(gt * 2.2)).toFixed(3);
 
-    var pt = c01((p - PD[0]) / (PD[1] - PD[0]));
     for (var j = 0; j < products.length; j++){
-      /* الكروت اللي تحت تطلع الأول (ترتيبها في الـDOM آخر حاجة) عشان مفيش
-         كارت يطلع فوق نص الهيرو اللي لسه بيتحرك. */
-      var d = (products.length - 1 - j) * 0.06;
-      var t = ease(c01((pt - d) / 0.30));
+      /* كل كارت له نافذة بنسب من مسافة السكرول كلها، والكروت اللي تحت تطلع
+         الأول (ترتيبها في الـDOM آخر حاجة) عشان مفيش كارت فوق نص الهيرو.
+         آخر كارت بيخلص عند 0.94، فالحركة بتفضل ماشية لحد لحظة التفكيك. */
+      var r = Math.min(products.length - 1 - j, PW.length - 1);
+      var t = ease(c01((p - PW[r][0]) / (PW[r][1] - PW[r][0])));
       products[j].style.opacity = t.toFixed(3);
       products[j].style.transform = 'translateY(' + ((1 - t) * 26).toFixed(1) + 'px)';
     }
