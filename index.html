@@ -9,6 +9,7 @@
      ============================================================ */
   :root{
     --font: 'Inter', 'Alexandria', system-ui, sans-serif;
+    --font-head: 'Zain Rounded', 'Inter', 'Alexandria', system-ui, sans-serif;
     --mark-img:url('mark.svg');            /* اللوجو الرسمي */
 
     /* page + panel ground */
@@ -92,6 +93,9 @@
       linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
     box-shadow:var(--panel-shadow);
   }
+
+  /* عناوين عربية بخط Zain Rounded، واللاتيني بيفضل Inter */
+  h1,h2,h3,.word,.lgx-pword,.lgx-bw,.lgx-input{font-family:var(--font-head)}
 
   /* ---------- nav ---------- */
   .nav{position:absolute;top:0;right:0;left:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;z-index:40}
@@ -245,6 +249,7 @@
 </style>
 <link rel="stylesheet" href="fonts/inter.css">
 <link rel="stylesheet" href="fonts/alexandria.css">
+<link rel="stylesheet" href="fonts/zain-rounded.css">
 <link rel="stylesheet" href="fonts/mono.css">
 <style>
 /* ══ الأقسام تحت الهيرو — CSS مقيّد بالكامل تحت #lg-generator / #lg-work ══ */
@@ -891,7 +896,7 @@
           <div class="lgx-glow"></div>
 
           <div class="lgx-spec" aria-hidden="true">
-            <div class="lgx-srow"><span>font</span><b>Alexandria 800</b></div>
+            <div class="lgx-srow"><span>font</span><b>Zain Rounded 400</b></div>
             <div class="lgx-srow"><span>size</span><b id="lgx-size">96 / 1.0</b></div>
             <div class="lgx-srow"><span>accent</span><b><i class="lgx-sw"></i><span id="lgx-hex">#CE2A28</span></b></div>
             <div class="lgx-srow"><span>grid</span><b>3 × 4</b></div>
