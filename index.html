@@ -95,8 +95,12 @@
   }
 
   /* عناوين عربية بخط Zain Rounded، واللاتيني بيفضل Inter */
-  .f-all h1,.f-all h2,.f-all h3,.f-all .word,.f-all .lgx-pword,.f-all .lgx-bw,.f-all .lgx-input{font-family:var(--font-head);font-synthesis-weight:none}
-  .f-poster .lgx-pword,.f-poster .lgx-bw,.f-poster .lgx-input{font-family:var(--font-head);font-synthesis-weight:none}
+  .f-zain h1,.f-zain h2,.f-zain h3,.f-zain .word,.f-zain .lgx-pword,.f-zain .lgx-bw,.f-zain .lgx-input{font-family:'Zain Rounded','Inter','Alexandria',sans-serif;font-synthesis-weight:none}
+  .f-poster .lgx-pword,.f-poster .lgx-bw,.f-poster .lgx-input{font-family:'Zain Rounded','Inter','Alexandria',sans-serif;font-synthesis-weight:none}
+  .f-tajawal h1,.f-tajawal h2,.f-tajawal h3,.f-tajawal .word,.f-tajawal .lgx-pword,.f-tajawal .lgx-bw,.f-tajawal .lgx-input{font-family:'Tajawal','Inter','Alexandria',sans-serif;font-weight:800}
+  .f-naskh h1,.f-naskh h2,.f-naskh h3,.f-naskh .word,.f-naskh .lgx-pword,.f-naskh .lgx-bw,.f-naskh .lgx-input{font-family:'Noto Naskh Arabic','Inter','Alexandria',sans-serif;font-weight:700}
+  .f-amiri h1,.f-amiri h2,.f-amiri h3,.f-amiri .word,.f-amiri .lgx-pword,.f-amiri .lgx-bw,.f-amiri .lgx-input{font-family:'Amiri','Inter','Alexandria',sans-serif;font-weight:700}
+  .f-scheherazade h1,.f-scheherazade h2,.f-scheherazade h3,.f-scheherazade .word,.f-scheherazade .lgx-pword,.f-scheherazade .lgx-bw,.f-scheherazade .lgx-input{font-family:'Scheherazade New','Inter','Alexandria',sans-serif;font-weight:700}
 
   /* ---------- nav ---------- */
   .nav{position:absolute;top:0;right:0;left:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;z-index:40}
@@ -251,6 +255,10 @@
 <link rel="stylesheet" href="fonts/inter.css">
 <link rel="stylesheet" href="fonts/alexandria.css">
 <link rel="stylesheet" href="fonts/zain-rounded.css">
+<link rel="stylesheet" href="fonts/tajawal.css">
+<link rel="stylesheet" href="fonts/noto-naskh.css">
+<link rel="stylesheet" href="fonts/amiri.css">
+<link rel="stylesheet" href="fonts/scheherazade.css">
 <link rel="stylesheet" href="fonts/mono.css">
 <style>
 /* ══ الأقسام تحت الهيرو — CSS مقيّد بالكامل تحت #lg-generator / #lg-work ══ */
@@ -595,7 +603,10 @@
   .lgw-wall{margin-top:22px}
 }
 </style>
-<script>/* font trial: default = Zain on headings, ?font=alexandria = off, ?font=poster = poster word only */document.documentElement.classList.add(({alexandria:'f-alex',poster:'f-poster'}[new URLSearchParams(location.search).get('font')]||'f-all'));</script>
+<script>/* font trial: ?font=zain (default) | alexandria | poster | tajawal | naskh | amiri | scheherazade */
+(function(){var m={alexandria:'f-alex',poster:'f-poster',tajawal:'f-tajawal',naskh:'f-naskh',amiri:'f-amiri',scheherazade:'f-scheherazade'};
+var k=new URLSearchParams(location.search).get('font');
+document.documentElement.classList.add(m[k]||'f-zain');})();</script>
 </head>
 <body>
 <div class="scroller">
