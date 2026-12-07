@@ -8,15 +8,15 @@
      SKIN — كل الهوية هنا وبس.
      ============================================================ */
   :root{
-    --font: 'Alexandria', system-ui, sans-serif;
-    --mark-glyph: "g";            /* اللوجو: غيّر السطر ده لما يبعت اللوجو */
+    --font: 'Inter', 'Alexandria', system-ui, sans-serif;
+    --mark-img:url('mark.svg');            /* اللوجو الرسمي */
 
     /* page + panel ground */
     --page:#F1EDE3;
     --bg-1:#08160F;
     --bg-2:#040C08;
-    --glow-warm: rgba(232,155,75,.16);
-    --glow-cool: rgba(205,227,213,.11);
+    --glow-warm: rgba(234,112,36,.18);
+    --glow-cool: rgba(206,42,40,.12);
     --vignette: rgba(0,0,0,.45);
     --panel-shadow: 0 34px 70px -30px rgba(18,28,20,.34);
     --panel-radius: 44px;
@@ -28,32 +28,40 @@
     --ink-4: rgba(247,243,233,.38);
     --hair: rgba(247,243,233,.20);
 
+    /* الهوية الرسمية — الأربعة وبس */
+    --brand-red:#CE2A28;
+    --brand-orange:#EA7024;
+    --brand-gold:#DDB04D;
+    --brand-black:#000000;
+
     /* accent */
-    --accent:#d43526;
-    --accent-ink:#08140E;
+    --accent:var(--brand-red);
+    --accent-ink:#FFF8EE;
+    --accent-2:var(--brand-orange);
+    --accent-3:var(--brand-gold);
 
     /* card skin */
-    --card-light-1:#F4F8F0;
-    --card-light-2:#C6DCCB;
-    --card-light-ui:#0E3B2C;
+    --card-light-1:#F7F3E9;
+    --card-light-2:#EFE4CC;
+    --card-light-ui:#000000;
     --card-light-screen: rgba(255,255,255,.55);
 
-    --card-dark-1:#2A6B57;
-    --card-dark-2:#0C2A21;
-    --card-dark-ui:#CDE3D5;
-    --card-dark-frame:#0A1D16;
+    --card-dark-1:#DDB04D;
+    --card-dark-2:#EA7024;
+    --card-dark-ui:#000000;
+    --card-dark-frame:#000000;
 
-    --card-accent-1:#E4604F;
-    --card-accent-2:#8E1F14;
+    --card-accent-1:#CE2A28;
+    --card-accent-2:#CE2A28;
     --card-accent-ui:#FFF8EE;
 
     /* depth */
-    --veil:#04120C;
+    --veil:#000000;
     --shadow: 0 46px 90px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07);
     --radius: 24px;
 
     /* badge + mark */
-    --badge-bg:#04120B;
+    --badge-bg:#0A0A0A;
     --badge-ink: var(--ink);
     --badge-gloss: rgba(255,255,255,.10);
     --badge-shadow: 0 18px 40px -18px rgba(0,0,0,.65);
@@ -89,7 +97,7 @@
   .nav{position:absolute;top:0;right:0;left:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;z-index:40}
   .brand{display:flex;align-items:center;gap:12px}
   .mark{width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--bg-1);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;line-height:1;padding-bottom:6px;font-family:var(--font)}
-  .mark::before{content:var(--mark-glyph)}
+  .mark::before{content:"";width:17px;height:25px;background:var(--mark-img) center/contain no-repeat}
   .word{font-size:19px;font-weight:800}
   .links{display:flex;gap:36px;font-size:14.5px;font-weight:500;color:var(--ink-3)}
   .links a{text-decoration:none;color:inherit}
@@ -171,7 +179,7 @@
   .ring::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid var(--hair);opacity:.55}
   .gmark{position:relative;z-index:2;font-family:var(--font);font-weight:900;font-size:26px;line-height:1;
     color:var(--badge-ink);display:flex;align-items:center;justify-content:center;will-change:transform,font-size}
-  .gmark::before{content:var(--mark-glyph)}
+  .gmark::before{content:"";width:.48em;height:.72em;background:var(--mark-img) center/contain no-repeat}
 
   /* ---------- مشهد المنتجات ---------- */
   .products{position:absolute;inset:0;z-index:60;pointer-events:none}
@@ -233,6 +241,7 @@
     .p4{right:16px;bottom:64px}
   }
 </style>
+<link rel="stylesheet" href="fonts/inter.css">
 <link rel="stylesheet" href="fonts/alexandria.css">
 <link rel="stylesheet" href="fonts/mono.css">
 <style>
@@ -354,8 +363,8 @@
 .lgx-bcap{font-family:var(--lgx-mono);font-size:7.5px;letter-spacing:.16em;opacity:.72;text-transform:uppercase;direction:ltr}
 .lgx-bw{font-size:64px;font-weight:800;line-height:1;margin-top:6px;white-space:nowrap;width:max-content;max-width:320px;overflow:hidden}
 .lgx-bf{position:absolute;inset-inline:22px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-family:var(--lgx-mono);font-size:7.5px;letter-spacing:.12em;opacity:.85;direction:ltr}
-.lgx-g{width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:900;font-size:13px;line-height:1;color:var(--accent-ink);background:rgba(8,20,14,.12);border-radius:4px;padding-bottom:2px}
-.lgx-g::before{content:var(--mark-glyph)}
+.lgx-g{width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:900;font-size:13px;line-height:1;color:var(--accent-ink);background:#FFF8EE;border-radius:4px;padding-bottom:0}
+.lgx-g::before{content:"";width:9px;height:13px;background:var(--mark-img) center/contain no-repeat}
 .lgx-hd{position:absolute;width:6px;height:6px;background:var(--page);border:1px solid var(--accent);z-index:4;opacity:0;transition:opacity .4s ease .7s}
 .lgx-hd.a{top:-3px;inset-inline-start:-3px}
 .lgx-hd.b{top:-3px;inset-inline-end:-3px}
@@ -499,7 +508,7 @@
 .lgw-p2 .r span{font-family:var(--lgw-mono);font-size:7.5px;color:rgba(8,22,15,.55);direction:ltr}
 
 /* قطعة ٣ — الداشبورد */
-.lgw-p3{left:64px;top:340px;width:232px;height:172px;background:#0A1B13;border:1px solid var(--hair);--r:1.4deg;z-index:4}
+.lgw-p3{left:64px;top:340px;width:232px;height:172px;background:#0A0A0A;border:1px solid var(--hair);--r:1.4deg;z-index:4}
 .lgw-p3 .bar{height:22px;display:flex;align-items:center;gap:4px;padding:0 9px;border-bottom:1px solid rgba(247,243,233,.08)}
 .lgw-p3 .bar i{width:4px;height:4px;border-radius:50%;background:rgba(247,243,233,.22);display:block}
 .lgw-p3 .body{padding:10px 11px}
@@ -510,18 +519,18 @@
 .lgw-p3 .chart i.on{background:var(--accent)}
 
 /* قطعة ٤ — السوشيال */
-.lgw-p4{left:772px;top:44px;width:196px;height:216px;background:#0A1B13;border:1px solid var(--hair);--r:1.9deg;padding:9px;z-index:2}
+.lgw-p4{left:772px;top:44px;width:196px;height:216px;background:#0A0A0A;border:1px solid var(--hair);--r:1.9deg;padding:9px;z-index:2}
 .lgw-p4 .g{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:100%}
 .lgw-p4 .cell{background:var(--page);position:relative;overflow:hidden}
 .lgw-p4 .cell.b{background:var(--accent)}
-.lgw-p4 .cell.d{background:#12301F}
+.lgw-p4 .cell.d{background:#141414}
 .lgw-p4 .cell u{position:absolute;inset:auto 7px 7px 7px;height:4px;background:rgba(8,22,15,.26);display:block}
 .lgw-p4 .cell.b u{background:rgba(8,20,14,.42)}
 .lgw-p4 .cell.d u{background:rgba(247,243,233,.2)}
 
 /* قطعة ٥ — الريل */
-.lgw-p5{left:826px;top:326px;width:296px;height:204px;background:#0A1B13;border:1px solid var(--hair);--r:-1.6deg;z-index:3}
-.lgw-p5 .frame{position:absolute;inset:9px;background:linear-gradient(160deg,var(--card-dark-1),#0A1B13);overflow:hidden}
+.lgw-p5{left:826px;top:326px;width:296px;height:204px;background:#0A0A0A;border:1px solid var(--hair);--r:-1.6deg;z-index:3}
+.lgw-p5 .frame{position:absolute;inset:9px;background:linear-gradient(160deg,var(--card-dark-1),#0A0A0A);overflow:hidden}
 .lgw-p5 .frame:after{content:"";position:absolute;inset:0;background:radial-gradient(58% 58% at 68% 28%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%)}
 .lgw-p5 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,243,233,.7);display:flex;align-items:center;justify-content:center;z-index:2}
 .lgw-p5 .play:before{content:"";width:0;height:0;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
@@ -530,7 +539,7 @@
 .lgw-p5 .cap{position:absolute;inset-inline:18px;top:16px;font-family:var(--lgw-mono);font-size:7px;letter-spacing:.15em;color:rgba(247,243,233,.7);text-transform:uppercase;z-index:2;direction:ltr}
 
 /* قطعة ٦ — عيّنات اللون */
-.lgw-p6{left:26px;top:522px;width:206px;height:72px;background:#0A1B13;border:1px solid var(--hair);--r:-1.2deg;z-index:5;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.lgw-p6{left:26px;top:522px;width:206px;height:72px;background:#0A0A0A;border:1px solid var(--hair);--r:-1.2deg;z-index:5;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between}
 .lgw-p6 .sw{display:flex;gap:5px}
 .lgw-p6 .sw span{width:30px;height:24px;display:block;box-shadow:inset 0 0 0 1px rgba(247,243,233,.10)}
 .lgw-p6 .cap{font-family:var(--lgw-mono);font-size:6.5px;letter-spacing:.16em;color:var(--ink-4);text-transform:uppercase;direction:ltr}
@@ -632,7 +641,7 @@
         <article class="card c-left k-dark">
           <svg viewBox="0 0 340 470" preserveAspectRatio="xMidYMid meet">
             <circle cx="170" cy="112" r="5" class="acc"/>
-            <text x="170" y="262" text-anchor="middle" font-size="170" class="gtxt">g</text>
+            <image href="mark.svg" x="130" y="145" width="80" height="120"/>
             <rect x="112" y="292" width="116" height="11" rx="5.5" class="u2" opacity=".55"/>
             <rect x="138" y="313" width="64" height="7" rx="3.5" class="u2" opacity=".24"/>
           </svg>
@@ -882,7 +891,7 @@
           <div class="lgx-spec" aria-hidden="true">
             <div class="lgx-srow"><span>font</span><b>Alexandria 800</b></div>
             <div class="lgx-srow"><span>size</span><b id="lgx-size">96 / 1.0</b></div>
-            <div class="lgx-srow"><span>accent</span><b><i class="lgx-sw"></i><span id="lgx-hex">#E89B4B</span></b></div>
+            <div class="lgx-srow"><span>accent</span><b><i class="lgx-sw"></i><span id="lgx-hex">#CE2A28</span></b></div>
             <div class="lgx-srow"><span>grid</span><b>3 × 4</b></div>
             <div class="lgx-srow"><span>ratio</span><b>4 : 5</b></div>
             <div class="lgx-scap">Generated · <span id="lgx-ms">0.9</span>s</div>
@@ -897,7 +906,7 @@
               <div class="lgx-prule"></div>
               <div class="lgx-psub">قهوة سعودية مختصّة<br>الرياض · ٢٠٢٦</div>
               <div class="lgx-psw">
-                <span style="background:var(--page)"></span><span style="background:var(--bg-1)"></span><span style="background:var(--accent)"></span><span style="background:var(--card-light-2)"></span><span style="background:var(--card-dark-1)"></span>
+                <span style="background:var(--brand-red)"></span><span style="background:var(--brand-orange)"></span><span style="background:var(--brand-gold)"></span><span style="background:var(--brand-black)"></span><span style="background:var(--page)"></span>
               </div>
               <div class="lgx-pband">
                 <div class="lgx-bcap">Brand Study</div>
@@ -1015,7 +1024,7 @@
             <div class="sub">هوية بصرية وموقع<br>لوكالة سفر</div>
             <div class="rule"></div>
             <div class="sw">
-              <span style="background:var(--page)"></span><span style="background:var(--bg-1)"></span><span style="background:var(--accent)"></span><span style="background:var(--card-light-2)"></span><span style="background:var(--card-dark-1)"></span>
+              <span style="background:var(--brand-red)"></span><span style="background:var(--brand-orange)"></span><span style="background:var(--brand-gold)"></span><span style="background:var(--brand-black)"></span><span style="background:var(--page)"></span>
             </div>
             <div class="grad"></div>
             <div class="cap">Al Musafir · 2026</div>
@@ -1065,7 +1074,7 @@
 
           <div class="lgw-piece lgw-p6">
             <div class="sw">
-              <span style="background:var(--page)"></span><span style="background:var(--bg-1)"></span><span style="background:var(--accent)"></span><span style="background:var(--card-light-2)"></span><span style="background:var(--card-dark-1)"></span>
+              <span style="background:var(--brand-red)"></span><span style="background:var(--brand-orange)"></span><span style="background:var(--brand-gold)"></span><span style="background:var(--brand-black)"></span><span style="background:var(--page)"></span>
             </div>
             <div class="cap">Palette · 05</div>
           </div>
@@ -1171,7 +1180,7 @@
 
     var gt = ease(c01((p - GT[0]) / (GT[1] - GT[0])));
     gmark.style.fontSize  = (gBase + (gMax - gBase) * gt).toFixed(1) + 'px';
-    gmark.style.transform = 'translateY(' + (dy * gt - (gBase + (gMax - gBase) * gt) * 0.105).toFixed(1) + 'px)';
+    gmark.style.transform = 'translateY(' + (dy * gt).toFixed(1) + 'px)';
     ring.style.opacity    = (1 - c01(gt * 2.2)).toFixed(3);
 
     var pt = c01((p - PD[0]) / (PD[1] - PD[0]));
