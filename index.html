@@ -95,7 +95,8 @@
   }
 
   /* عناوين عربية بخط Zain Rounded، واللاتيني بيفضل Inter */
-  h1,h2,h3,.word,.lgx-pword,.lgx-bw,.lgx-input{font-family:var(--font-head)}
+  .f-all h1,.f-all h2,.f-all h3,.f-all .word,.f-all .lgx-pword,.f-all .lgx-bw,.f-all .lgx-input{font-family:var(--font-head);font-synthesis-weight:none}
+  .f-poster .lgx-pword,.f-poster .lgx-bw,.f-poster .lgx-input{font-family:var(--font-head);font-synthesis-weight:none}
 
   /* ---------- nav ---------- */
   .nav{position:absolute;top:0;right:0;left:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;z-index:40}
@@ -594,6 +595,7 @@
   .lgw-wall{margin-top:22px}
 }
 </style>
+<script>/* font trial: default = Zain on headings, ?font=alexandria = off, ?font=poster = poster word only */document.documentElement.classList.add(({alexandria:'f-alex',poster:'f-poster'}[new URLSearchParams(location.search).get('font')]||'f-all'));</script>
 </head>
 <body>
 <div class="scroller">
