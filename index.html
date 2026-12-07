@@ -81,7 +81,7 @@
     color:var(--ink);
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .scroller{position:relative;height:210vh}
+  .scroller{position:relative;height:180vh}
   .stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:var(--bg-1);--g-center:.5}
 
   /* ---------- البانل ---------- */
@@ -206,7 +206,7 @@
 
   /* ---------- mobile ---------- */
   @media (max-width:480px){
-    .scroller{height:200vh}
+    .scroller{height:160vh}
     .stage{--g-center:.435}
     .panel{left:0;right:0;top:0;bottom:0;border-radius:0}
     .nav{height:70px;padding:0 18px}
@@ -413,8 +413,8 @@
 #lg-generator.is-in .lgx-th:nth-child(3){transition-delay:.66s}
 #lg-generator.is-in .lgx-th:nth-child(4){transition-delay:.72s}
 /* لمعة التوليد */
-.lgx-poster.is-gen::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:.22;animation:lgx-flash .5s ease forwards;pointer-events:none}
-@keyframes lgx-flash{to{opacity:0}}
+.lgx-poster.is-gen::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:0;animation:lgx-flash .5s ease forwards;pointer-events:none}
+@keyframes lgx-flash{0%{opacity:.22}100%{opacity:0}}
 
 /* ── ريسبونسيف ─────────────────────────────────────────── */
 @media (max-width:1240px){
@@ -459,7 +459,7 @@
     radial-gradient(640px 520px at 6% 104%, var(--glow-cool), transparent 70%),
     radial-gradient(1180px 900px at 50% 44%, transparent 40%, var(--vignette) 100%),
     linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
-  padding:70px 54px 80px;
+  padding:70px 54px 56px;
 }
 
 /* ── هيدر السكشن ──────────────────────────────────────── */
